@@ -3,49 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haydovchilik Nazorat Testlari | Yo'l Harakati Qoidalari</title>
+    <title>Haydovchilik Nazorat Testlari | AvtoTest 2026</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white">
 
     <!-- Header -->
-    <header class="bg-blue-600 text-white shadow-md">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold flex items-center gap-2 cursor-pointer" onclick="goHome()">
-                <span>🚗</span> AvtoTest 2026
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-black flex items-center gap-2 cursor-pointer tracking-wide" onclick="goHome()">
+                <span class="bg-white/20 p-2 rounded-xl text-2xl">🚗</span> AvtoTest <span class="text-amber-400">2026</span>
             </h1>
-            <div id="header-info" class="flex items-center gap-4">
-                <span id="timer-display" class="hidden text-sm bg-blue-700 px-3 py-1 rounded-full font-mono">⏱ 20:00</span>
-                <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Yo‘l harakati qoidalari</span>
+            <div id="header-info" class="flex items-center gap-3">
+                <span id="timer-display" class="hidden text-sm bg-red-600/90 border border-red-400 px-3 py-1.5 rounded-xl font-mono font-bold tracking-wider shadow-inner">⏱ 20:00</span>
+                <span class="hidden sm:inline-block text-xs bg-white/10 border border-white/20 px-3 py-1.5 rounded-xl font-medium">Yo‘l Harakati Qoidalari</span>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-4 py-8 max-w-2xl flex-grow">
-        <div id="app" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+    <main class="container mx-auto px-4 py-8 max-w-2xl flex-grow flex items-center justify-center">
+        <div id="app" class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 w-full transition-all duration-300">
             <!-- Dynamic content injected via JS -->
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 py-4 text-center text-sm text-gray-500">
-        <p>&copy; 2026 Haydovchilik Testlari. Barcha huquqlar himoyalangan.</p>
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 font-medium">
+        <p>&copy; 2026 Haydovchilik Testlari Tizimi. Barcha huquqlar himoyalangan.</p>
     </footer>
 
     <!-- JavaScript Test Engine -->
     <script>
         const allQuestions = [
-            { id: 1, ticket: 1, question: "Aholi punktlarida transport vositalarining tezligi soatiga necha kilometrdan oshmasligi kerak?", options: ["50 km/soat", "60 km/soat", "70 km/soat", "90 km/soat"], correct: 1, explanation: "O'zbekiston Respublikasi YHQga ko'ra, aholi punktlarida tezlik 60 km/soatdan oshmasligi kerak." },
-            { id: 2, ticket: 1, question: "Qizil miltillovchi svetofor signali nimani anglatadi?", options: ["Harakatlanish taqiqlanadi", "Harakatlanishga ruxsat etiladi", "Diqqat, xavf bor, harakat taqiqlangan", "Svetofor buzilgan"], correct: 2, explanation: "Qizil miltillovchi signal yoki qizil chiroq harakatlanishni taqiqlaydi." },
-            { id: 3, ticket: 1, question: "Asosiy yo'lda harakatlanayotgan haydovchi nima qilishi kerak?", options: ["Yo'l berishi kerak", "Imtiyozga ega va davom etadi", "To'xtashi shart", "O'ng tomondagiga yo'l beradi"], correct: 1, explanation: "Asosiy yo'lda harakatlanayotgan haydovchi imtiyozga ega." },
-            { id: 4, ticket: 1, question: "Qaysi holatda tirkama bilan harakatlanish taqiqlanadi?", options: ["Tormoz tizimi ishlamasa", "G‘ildirak shinalari yangi bo‘lmasa", "Yuk ortilmagan bo‘lsa", "Fara chiroqlari to‘liq yonsa"], correct: 0, explanation: "Tirkamaning tormoz tizimi soz bo'lmasa harakatlanish taqiqlanadi." },
+            // Bilet 1
+            { id: 1, ticket: 1, question: "Aholi punktlarida transport vositalarining tezligi soatiga necha kilometrdan oshmasligi kerak?", options: ["50 km/soat", "60 km/soat", "70 km/soat", "90 km/soat"], correct: 1, explanation: "O'zbekiston Respublikasi YHQga ko'ra, aholi punktlarida transport vositalarining tezligi 60 km/soatdan oshmasligi kerak." },
+            { id: 2, ticket: 1, question: "Qizil miltillovchi svetofor signali yoki qizil chiroq nimani anglatadi?", options: ["Harakatlanish taqiqlanadi", "Harakatlanishga ruxsat etiladi", "Diqqat, xavf bor", "Svetofor buzilgan"], correct: 0, explanation: "Qizil chiroq yoki qizil miltillovchi signal harakatlanishni qat'iyan taqiqlaydi." },
+            { id: 3, ticket: 1, question: "Asosiy yo'lda harakatlanayotgan haydovchi nima qilishi kerak?", options: ["Yo'l berishi shart", "Imtiyozga ega va harakatni davom ettiradi", "To'xtashi kerak", "O'ng tomondagiga yo'l beradi"], correct: 1, explanation: "Asosiy yo'lda harakatlanayotgan haydovchi boshqa yo'ldan chiqib keluvchilarga nisbatan imtiyozga ega." },
+            { id: 4, ticket: 1, question: "Qaysi holatda tirkama bilan harakatlanish taqiqlanadi?", options: ["Tormoz tizimi ishlamasa", "G‘ildirak shinalari yangi bo‘lmasa", "Yuk ortilmagan bo‘lsa", "Fara chiroqlari yonsa"], correct: 0, explanation: "Tirkamaning tormoz tizimi yoki ulanish moslamasi soz bo'lmasa, harakatlanish taqiqlanadi." },
             { id: 5, ticket: 1, question: "Yo'l chiziqlari 1.1 nimani bildiradi?", options: ["Qatnov qismini bo'luvchi", "Alohida yo'nalishni bildiruvchi", "Qarama-qarshi oqimlarni ajratuvchi va kesib o'tish taqiqlangan chiziq", "Piyodalar o'tish joyi"], correct: 2, explanation: "1.1 yotiq chizig'i qarama-qarshi oqimlarni ajratib, uni kesib o'tish qat'iyan taqiqlanadi." },
-            { id: 6, ticket: 2, question: "Temir yo'l kesishmasidan o'tayotganda avtomobil o'chib qolsa, haydovchi nima qilishi kerak?", options: ["Faqat o'tirish kerak", "Darhol yo'lovchilarni tushirib, mashinani chiqarish chorasini ko'rish", "Politsiyaga qo'ng'iroq qilish", "Kutib turish"], correct: 1, explanation: "Xavfsizlikni ta'minlash uchun yo'lovchilarni darhol tushirish va kesishmadan chiqarish kerak." },
-            { id: 7, ticket: 2, question: "Magistral yo'llarda eng kam tezlik qancha bo'lishi kerak (agar belgilar boshqacha ko'rsatmagan bo'lsa)?", options: ["40 km/soat", "50 km/soat", "60 km/soat", "Cheklanmagan"], correct: 0, explanation: "Magistral yo'llarda 40 km/soatdan kam tezlikda harakatlanish taqiqlanadi." },
-            { id: 8, ticket: 2, question: "Qaysi belgilar 'Taqiqlovchi' guruhiga kiradi?", options: ["Ko'rsatkich belgilar", "Qizil hoshiyali dumaloq belgilar", "Ko'k fondagi kvadrat belgilar", "Uchburchak shakldagi sariq belgilar"], correct: 1, explanation: "Taqiqlovchi belgilar odatda oq fonda qizil hoshiyali dumaloq shaklda bo'ladi." },
-            { id: 9, ticket: 2, question: "Sutkaning qorong'i vaqtida yo'l yoritilmagan bo'lsa, qanday chiroqlar yoqilishi shart?", options: ["Faqat gabarit chiroqlar", "Uzoqni yoki yaqinni yorituvchi chiroqlar", "Tumanga qarshi chiroqlar", "Faqat burilish chiroqlari"], correct: 1, explanation: "Qorong'i va yoritilmagan yo'llarda uzoqni yoki yaqinni yorituvchi chiroqlar yoqilishi shart." },
-            { id: 10, ticket: 2, question: "Piyodalar o'tish joyida haydovchi nima qilishi kerak?", options: ["Tezlikni oshirish", "Piyodaga yo'l berish", "Tovushli signal berish", "To'xtamasdan o'tib ketish"], correct: 1, explanation: "Piyodalar o'tish joyida yo'lovchi/piyodaga to'liq yo'l berilishi shart." }
+            { id: 6, ticket: 1, question: "Temir yo'l kesishmasidan o'tayotganda avtomobil o'chib qolsa, haydovchi nima qilishi kerak?", options: ["O'rnida o'tirish", "Darhol yo'lovchilarni tushirib, mashinani xavfsiz joyga chiqarish chorasini ko'rish", "Politsiyaga qo'ng'iroq qilish", "Signal berish"], correct: 1, explanation: "Xavfsizlikni ta'minlash uchun yo'lovchilarni darhol tushirish va mashinani kesishmadan chiqarish chorasini ko'rish shart." },
+            { id: 7, ticket: 1, question: "Magistral yo'llarda eng kam tezlik qancha (agar belgilar boshqacha ko'rsatmagan bo'lsa)?", options: ["40 km/soat", "50 km/soat", "60 km/soat", "Cheklanmagan"], correct: 0, explanation: "Magistral yo'llarda 40 km/soatdan kam tezlikda harakatlanish taqiqlanadi." },
+            { id: 8, ticket: 1, question: "Qaysi belgilar 'Taqiqlovchi' guruhiga kiradi?", options: ["Ko'rsatkich belgilar", "Qizil hoshiyali dumaloq belgilar", "Ko'k fondagi kvadrat belgilar", "Uchburchak shakldagi belgilar"], correct: 1, explanation: "Taqiqlovchi belgilar odatda oq fonda qizil hoshiyali dumaloq shaklda tasvirlanadi." },
+            { id: 9, ticket: 1, question: "Sutkaning qorong'i vaqtida yo'l yoritilmagan bo'lsa, qanday chiroqlar yoqilishi shart?", options: ["Faqat gabarit chiroqlar", "Uzoqni yoki yaqinni yorituvchi chiroqlar", "Tumanga qarshi chiroqlar", "Faqat burilish chiroqlari"], correct: 1, explanation: "Qorong'i va yoritilmagan yo'llarda uzoqni yoki yaqinni yorituvchi chiroqlar yoqilishi shart." },
+            { id: 10, ticket: 1, question: "Piyodalar o'tish joyida haydovchi nima qilishi kerak?", options: ["Tezlikni oshirish", "Piyodaga yo'l berish", "Tovushli signal berish", "To'xtamasdan o'tish"], correct: 1, explanation: "Piyodalar o'tish joyida yo'lovchi/piyodaga to'liq yo'l berilishi shart." },
+
+            // Bilet 2
+            { id: 11, ticket: 2, question: "Tたる (Avtomobilda) tormoz tizimi ishlamay qolganda nima qilish kerak?", options: ["Avariya chirog'ini yoqib, asta to'xtash chorasini ko'rish", "Tezlikni oshirish", "Rulni keskin burish", "Gazni bosish"], correct: 0, explanation: "Tormoz ishlamasa avariya chirog'i yoqilib, qo'l tormozi va motor yordamida sekinlashtiriladi." },
+            { id: 12, ticket: 2, question: "Qarama-qarshi yo'nalishga chiqib quvib o'tish qayerda taqiqlanadi?", options: ["Piyodalar o'tish joylarida va ko'priklarda", "Keng yo'llarda", "Faqat kechasi", "Qishloq joylarida"], correct: 0, explanation: "Piyodalar o'tish joylari, ko'priklar, yo'l o'tkazgichlarda quvib o'tish taqiqlanadi." },
+            { id: 13, ticket: 2, question: "To'qnashuv xavfi yuzaga kelganda haydovchi nima qilishi shart?", options: ["Darhol to'xtash chorasini ko'rish", "Tezlikni oshirish", "Ko'zni yumish", "Rulni qo'yib yuborish"], correct: 0, explanation: "Xavf tug'ilganda haydovchi tezlikni pasaytirib, hatto to'xtash chorasini ko'rishi shart." },
+            { id: 14, ticket: 2, question: "Yashil miltillovchi svetofor signali nimani bildiradi?", options: ["Chiroq o'chishini yoki vaqt tugayotganini", "Harakat taqiqlanganini", "Yo'l yopiqligini", "Hech narsani"], correct: 0, explanation: "Yashil miltillovchi signal ruxsat etuvchi vaqt tugayotganini bildiradi." },
+            { id: 15, ticket: 2, question: "Avtomagistralda orqaga yurish taqiqlanganmi?", options: ["Ha, qat'iyan taqiqlangan", "Yo'q, ruxsat etiladi", "Faqat kechasi mumkin", "Faqat yuk mashinalariga mumkin"], correct: 0, explanation: "Avtomagistrallarda orqaga yurish xavfli bo'lgani uchun qat'iyan taqiqlangan." },
+            { id: 16, ticket: 2, question: "Bolalarni tashishda qanday qoidalarga amal qilish kerak?", options: ["Maxsus bolalar o'rindigidan foydalanish", "Qo'lda ushlab turish kifoya", "Orqa o'rindiqda erkin o'tirish", "Old o'rindiqda o'tqazish"], correct: 0, explanation: "Kichik yoshdagi bolalarni maxsus ushlab turuvchi moslamalarda tashish shart." },
+            { id: 17, ticket: 2, question: "Yo'l belgilari 2.1 ('Asosiy yo'l') qanday shaklda bo'ladi?", options: ["Uchburchak (uchi tepaga qaragan)", "Romb shaklida", "Dumaloq", "Kvadrat"], correct: 1, explanation: "Asosiy yo'l belgisi romb shaklida sariq fon bilan belgilanadi." },
+            { id: 18, ticket: 2, question: "Yo'l-transport hodisasi sodir bo'lganda haydovchi birinchi navbatda nima qilishi kerak?", options: ["Darhol to'xtash va avariya ishorasini qo'yish", "Voqea joyidan ketish", "Sug'urta kompaniyasiga qo'ng'iroq qilish", "Mashinani surish"], correct: 0, explanation: "YTH sodir bo'lganda darhol to'xtash, avariya chirog'i va belgisini o'rnatish shart." },
+            { id: 19, ticket: 2, question: "Qaysi transport vositasi ustunlikka ega (tartibga solinmagan chorrahada)?", options: ["O'ng tomondan kelayotgan", "Chap tomondan kelayotgan", "Kattaroq mashina", "Rangiga qarab"], correct: 0, explanation: "Teng huquqli chorrahada o'ng tomondan kelayotgan transport vositasiga yo'l beriladi." },
+            { id: 20, ticket: 2, question: "Avtomobilda o't o'chirgich va tibbiy quti bo'lishi shartmi?", options: ["Ha, albatta", "Yo'q", "Faqat yuk mashinalariga", "Faqat texnik ko'rik vaqtida"], correct: 0, explanation: "Har bir haydovchida tibbiy quti, o't o'chirgich va avariya belgisi bo'lishi shart." }
         ];
 
         let currentQuestions = [];
@@ -55,7 +68,7 @@
         let isAnswered = false;
         let userAnswers = [];
         let timerInterval = null;
-        let timeLeft = 1200; // 20 minutes in seconds
+        let timeLeft = 1200;
 
         const app = document.getElementById('app');
         const timerDisplay = document.getElementById('timer-display');
@@ -64,15 +77,16 @@
             clearInterval(timerInterval);
             timerDisplay.classList.add('hidden');
             app.innerHTML = `
-                <div class="text-center py-6">
-                    <h2 class="text-2xl font-bold mb-4 text-gray-900">AvtoTest 2026 - Imtihon va O'quv tizimi</h2>
-                    <p class="text-gray-600 mb-8">Bilimingizni sinang, biletlar bo'yicha tayyorlaning yoki imtihon rejimida o'zingizni sinab ko'ring.</p>
-                    <div class="space-y-4">
-                        <button onclick="startMode('exam')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition cursor-pointer">
-                            ⏱ Imtihon rejimi (20 ta savol, 20 daqiqa)
+                <div class="text-center py-4">
+                    <div class="inline-block p-4 bg-blue-50 text-blue-600 rounded-3xl text-4xl mb-4 shadow-sm">🚀</div>
+                    <h2 class="text-2xl font-black mb-2 text-slate-900">AvtoTest 2026 Tizimi</h2>
+                    <p class="text-slate-600 text-sm mb-8 px-4">Yo'l harakati qoidalari bo'yicha bilimlaringizni sinang, biletlar bo'yicha tayyorlaning yoki imtihon topshiring.</p>
+                    <div class="space-y-3">
+                        <button onclick="startMode('exam')" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 px-4 rounded-xl font-bold transition shadow-md shadow-blue-500/20 cursor-pointer flex items-center justify-center gap-2">
+                            <span>⏱</span> Imtihon rejimi (10 ta savol, 10 daqiqa)
                         </button>
-                        <button onclick="startMode('tickets')" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-medium hover:bg-emerald-700 transition cursor-pointer">
-                            📑 Biletlar bo'yicha tanlash
+                        <button onclick="startMode('tickets')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 px-4 rounded-xl font-bold transition shadow-md shadow-emerald-500/20 cursor-pointer flex items-center justify-center gap-2">
+                            <span>📑</span> Biletlar bo'yicha tanlash
                         </button>
                     </div>
                 </div>
@@ -91,15 +105,16 @@
         function renderTicketSelector() {
             const tickets = [...new Set(allQuestions.map(q => q.ticket))];
             app.innerHTML = `
-                <h2 class="text-xl font-bold mb-6 text-gray-900 text-center">Biletni tanlang</h2>
-                <div class="grid grid-cols-2 gap-4 mb-6">
+                <h2 class="text-xl font-black mb-4 text-slate-900 text-center">Biletni tanlang</h2>
+                <p class="text-xs text-slate-500 text-center mb-6">O'zingizga kerakli biletni tanlab, testni boshlang.</p>
+                <div class="grid grid-cols-2 gap-3 mb-6">
                     ${tickets.map(t => `
-                        <button onclick="startTicket(${t})" class="p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 font-semibold text-blue-800 transition cursor-pointer">
-                            Bilet № ${t}
+                        <button onclick="startTicket(${t})" class="p-4 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl font-bold text-slate-700 hover:text-blue-700 transition cursor-pointer flex flex-col items-center justify-center gap-1 shadow-sm">
+                            <span class="text-xl">📄</span> Bilet № ${t}
                         </button>
                     `).join('')}
                 </div>
-                <button onclick="goHome()" class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-300 transition cursor-pointer">
+                <button onclick="goHome()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold transition cursor-pointer">
                     Orqaga
                 </button>
             `;
@@ -116,7 +131,7 @@
             userAnswers = [];
             
             if (isExamMode) {
-                timeLeft = 600; // 10 mins for exam
+                timeLeft = 600;
                 timerDisplay.classList.remove('hidden');
                 startTimer();
             } else {
@@ -147,20 +162,21 @@
                 selectedAnswer = null;
                 
                 app.innerHTML = `
-                    <div class="mb-4 flex justify-between items-center text-sm text-gray-500">
+                    <div class="mb-4 flex justify-between items-center text-xs font-bold text-slate-500 uppercase tracking-wider">
                         <span>Savol ${currentQuestion + 1} / ${currentQuestions.length}</span>
-                        <span>To'g'ri javoblar: ${score}</span>
+                        <span class="text-blue-600 bg-blue-50 px-2 py-1 rounded-lg">To'g'ri: ${score}</span>
                     </div>
-                    <h2 class="text-lg md:text-xl font-semibold mb-6 text-gray-900">${q.question}</h2>
+                    <h2 class="text-base md:text-lg font-bold mb-6 text-slate-900 leading-snug">${q.question}</h2>
                     <div class="space-y-3 mb-6" id="options-container">
                         ${q.options.map((opt, index) => `
-                            <button onclick="selectOption(${index})" id="opt-${index}" class="w-full text-left p-4 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition cursor-pointer">
-                                ${opt}
+                            <button onclick="selectOption(${index})" id="opt-${index}" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-blue-50/50 hover:border-blue-300 text-slate-700 font-medium text-sm transition cursor-pointer flex items-center justify-between">
+                                <span>${opt}</span>
+                                <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-xs text-transparent">✓</span>
                             </button>
                         `).join('')}
                     </div>
-                    <div id="explanation" class="hidden mb-6 p-4 rounded-lg bg-blue-50 text-blue-800 text-sm"></div>
-                    <button id="next-btn" onclick="nextQuestion()" disabled class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium opacity-50 cursor-not-allowed transition">
+                    <div id="explanation" class="hidden mb-6 p-4 rounded-xl bg-blue-50 text-blue-900 text-xs md:text-sm border border-blue-100 leading-relaxed"></div>
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="w-full bg-blue-600 text-white py-3.5 rounded-xl font-bold opacity-50 cursor-not-allowed transition shadow-md">
                         Keyingi savol
                     </button>
                 `;
@@ -184,15 +200,15 @@
 
             nextBtn.disabled = false;
             nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            nextBtn.classList.add('hover:bg-blue-700', 'cursor-pointer');
+            nextBtn.classList.add('hover:bg-blue-700', 'cursor-pointer', 'shadow-blue-500/20');
 
             q.options.forEach((_, i) => {
                 const btn = document.getElementById(`opt-${i}`);
-                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-300', 'cursor-pointer');
+                btn.classList.remove('hover:bg-blue-50/50', 'hover:border-blue-300', 'cursor-pointer');
                 if (i === q.correct) {
-                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
                 } else if (i === selectedAnswer) {
-                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                    btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900', 'font-bold');
                 }
             });
 
@@ -200,7 +216,7 @@
                 score++;
             }
 
-            explanationDiv.innerHTML = `<strong>Izoh:</strong> ${q.explanation}`;
+            explanationDiv.innerHTML = `<strong class="font-bold">Izoh:</strong> ${q.explanation}`;
             explanationDiv.classList.remove('hidden');
         }
 
@@ -212,21 +228,21 @@
         function renderResult() {
             const percentage = Math.round((score / currentQuestions.length) * 100);
             let message = percentage >= 70 ? "Tabriklaymiz, siz testdan muvaffaqiyatli o'tdingiz!" : "Afsuski, testdan o'ta olmadingiz. Qoidalarni qaytadan o'qib chiqing.";
-            let badgeColor = percentage >= 70 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800";
+            let badgeColor = percentage >= 70 ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-rose-100 text-rose-800 border-rose-300";
 
             app.innerHTML = `
-                <div class="text-center py-6">
-                    <h2 class="text-2xl font-bold mb-4 text-gray-900">Test yakunlandi!</h2>
-                    <div class="inline-block p-4 rounded-full ${badgeColor} text-xl font-bold mb-4">
+                <div class="text-center py-4">
+                    <h2 class="text-2xl font-black mb-3 text-slate-900">Test yakunlandi!</h2>
+                    <div class="inline-block px-6 py-3 rounded-2xl border ${badgeColor} text-xl font-black mb-4 shadow-sm">
                         ${score} / ${currentQuestions.length} (${percentage}%)
                     </div>
-                    <p class="text-gray-600 mb-6">${message}</p>
+                    <p class="text-slate-600 text-sm mb-8 px-4 leading-relaxed">${message}</p>
                     <div class="space-y-3">
-                        <button onclick="renderReview()" class="w-full bg-amber-600 text-white py-3 rounded-lg font-medium hover:bg-amber-700 transition cursor-pointer">
-                            Xatolarni tahlil qilish
+                        <button onclick="renderReview()" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3.5 rounded-xl font-bold transition shadow-md shadow-amber-500/20 cursor-pointer">
+                            🔍 Xatolarni tahlil qilish
                         </button>
-                        <button onclick="goHome()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition cursor-pointer">
-                            Bosh sahifaga qaytish
+                        <button onclick="goHome()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-bold transition shadow-md shadow-blue-500/20 cursor-pointer">
+                            🏠 Bosh sahifaga qaytish
                         </button>
                     </div>
                 </div>
@@ -235,24 +251,23 @@
 
         function renderReview() {
             app.innerHTML = `
-                <h2 class="text-xl font-bold mb-4 text-gray-900">Xatolarni tahlil qilish</h2>
-                <div class="space-y-6 max-h-96 overflow-y-auto pr-2 mb-6">
+                <h2 class="text-xl font-black mb-4 text-slate-900">Xatolarni tahlil qilish</h2>
+                <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2 mb-6">
                     ${userAnswers.map((item, idx) => `
-                        <div class="p-4 rounded-lg border ${item.selected === item.correct ? 'border-green-300 bg-green-50' : 'border-red-300 bg-red-50'}">
-                            <p class="font-semibold text-sm mb-2">${idx + 1}. ${item.question}</p>
-                            <p class="text-xs mb-1">Sizning javobingiz: <span class="font-medium">${item.options[item.selected]}</span></p>
-                            <p class="text-xs mb-2">To'g'ri javob: <span class="font-medium text-green-700">${item.options[item.correct]}</span></p>
-                            <p class="text-xs text-gray-600 italic">Izoh: ${item.explanation}</p>
+                        <div class="p-4 rounded-xl border text-left ${item.selected === item.correct ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
+                            <p class="font-bold text-xs md:text-sm mb-2 text-slate-900">${idx + 1}. ${item.question}</p>
+                            <p class="text-xs mb-1 text-slate-700">Sizning javobingiz: <span class="font-bold">${item.options[item.selected]}</span></p>
+                            <p class="text-xs mb-2 text-slate-700">To'g'ri javob: <span class="font-bold text-emerald-700">${item.options[item.correct]}</span></p>
+                            <p class="text-xs text-slate-600 italic bg-white/60 p-2.5 rounded-lg border border-slate-200/50"><strong>Izoh:</strong> ${item.explanation}</p>
                         </div>
                     `).join('')}
                 </div>
-                <button onclick="goHome()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition cursor-pointer">
+                <button onclick="goHome()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-bold transition shadow-md cursor-pointer">
                     Bosh sahifaga qaytish
                 </button>
             `;
         }
 
-        // Initialize home view on load
         goHome();
     </script>
 </body>
