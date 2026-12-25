@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haydovchilik Nazorat Testlari | Yo'l Harakati Qoidalari</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <span>🚗</span> AvtoTest 2026
+            </h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Yo‘l harakati qoidalari</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-2xl flex-grow">
+        <div id="app" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <!-- Dynamic content injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-4 text-center text-sm text-gray-500">
+        <p>&copy; 2026 Haydovchilik Testlari. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- JavaScript Test Engine -->
+    <script>
+        const questions = [
+            {
+                id: 1,
+                question: "Aholi punktlarida transport vositalarining tezligi soatiga necha kilometrdan oshmasligi kerak?",
+                options: ["50 km/soat", "60 km/soat", "70 km/soat", "90 km/soat"],
+                correct: 1,
+                explanation: "O'zbekiston Respublikasi Yo'l harakati qoidalariga ko'ra, aholi punktlarida transport vositalarining tezligi soatiga 60 km dan oshmasligi kerak."
+            },
+            {
+                id: 2,
+                question: "Qizil miltillovchi svetofor signali nimani anglatadi?",
+                options: ["Harakatlanish taqiqlanadi", "Harakatlanishga ruxsat etiladi", "Diqqat, xavf bor, harakat taqiqlangan (taqiqlovchi signal)", "Svetofor buzilgan"],
+                correct: 2,
+                explanation: "Qizil miltillovchi signal yoki qizil chiroq harakatlanishni taqiqlaydi."
+            },
+            {
+                id: 3,
+                question: "Asosiy yo'lda harakatlanayotgan haydovchi nima qilishi kerak?",
+                options: ["Yo'l berishi kerak", "Imtiyozga ega va davom etadi", "To'xtashi shart", "O'ng tomondagiga yo'l beradi"],
+                correct: 1,
+                explanation: "Asosiy yo'lda harakatlanayotgan haydovchi ikkinchi darajali yo'ldan chiqib kelayotganlarga nisbatan imtiyozga ega."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let isAnswered = false;
+
+        const app = document.getElementById('app');
+
+        function renderQuiz() {
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                isAnswered = false;
+                selectedAnswer = null;
+                
+                app.innerHTML = `
+                    <div class="mb-4 flex justify-between items-center text-sm text-gray-500">
+                        <span>Savol ${currentQuestion + 1} / ${questions.length}</span>
+                        <span>To'g'ri javoblar: ${score}</span>
+                    </div>
+                    <h2 class="text-lg md:text-xl font-semibold mb-6 text-gray-900">${q.question}</h2>
+                    <div class="space-y-3 mb-6" id="options-container">
+                        ${q.options.map((opt, index) => `
+                            <button onclick="selectOption(${index})" id="opt-${index}" class="w-full text-left p-4 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="explanation" class="hidden mb-6 p-4 rounded-lg bg-blue-50 text-blue-800 text-sm"></div>
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium opacity-50 cursor-not-allowed transition">
+                        Keyingi savol
+                    </button>
+                `;
+            } else {
+                renderResult();
+            }
+        }
+
+        function selectOption(index) {
+            if (isAnswered) return;
+            isAnswered = true;
+            selectedAnswer = index;
+
+            const q = questions[currentQuestion];
+            const nextBtn = document.getElementById('next-btn');
+            const explanationDiv = document.getElementById('explanation');
+
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtn.classList.add('hover:bg-blue-700', 'cursor-pointer');
+
+            q.options.forEach((_, i) => {
+                const btn = document.getElementById(`opt-${i}`);
+                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-300', 'cursor-pointer');
+                if (i === q.correct) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                } else if (i === selectedAnswer) {
+                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+            });
+
+            if (selectedAnswer === q.correct) {
+                score++;
+            }
+
+            explanationDiv.innerHTML = `<strong>Izoh:</strong> ${q.explanation}`;
+            explanationDiv.classList.remove('hidden');
+        }
+
+            function nextQuestion() {
+            currentQuestion++;
+            renderQuiz();
+        }
+
+        function renderResult() {
+            const percentage = Math.round((score / questions.length) * 100);
+            let message = percentage >= 70 ? "Tabriklaymiz, siz testdan muvaffaqiyatli o'tdingiz!" : "Afsuski, testdan o'ta olmadingiz. Qoidalarni qaytadan o'qib chiqing.";
+            let badgeColor = percentage >= 70 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800";
+
+            app.innerHTML = `
+                <div class="text-center py-6">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900">Test yakunlandi!</h2>
+                    <div class="inline-block p-4 rounded-full ${badgeColor} text-xl font-bold mb-4">
+                        ${score} / ${questions.length} (${percentage}%)
+                    </div>
+                    <p class="text-gray-600 mb-8">${message}</p>
+                    <button onclick="restartQuiz()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition cursor-pointer">
+                        Qaytadan boshlash
+                    </button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            renderQuiz();
+        }
+
+        // Initialize quiz on load
+        renderQuiz();
+    </script>
+</body>
+</html>
